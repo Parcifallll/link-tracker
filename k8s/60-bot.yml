@@ -35,6 +35,10 @@ spec:
       labels:
         app: bot
     spec:
+      nodeSelector:
+        role: app
+      tolerations:
+        - { key: role, operator: Equal, value: app, effect: NoSchedule }
       containers:
         - name: bot
           image: link-tracker/bot:0.0.1

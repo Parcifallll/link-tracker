@@ -27,6 +27,10 @@ spec:
       labels:
         app: postgres
     spec:
+      nodeSelector:
+        role: data
+      tolerations:
+        - { key: role, operator: Equal, value: data, effect: NoSchedule }
       containers:
         - name: postgres
           image: postgres:16

@@ -159,6 +159,16 @@ spec:
         app: valkey
     spec:
       terminationGracePeriodSeconds: 15
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels: { app: valkey }
+              topologyKey: kubernetes.io/hostname
+      tolerations:
+        - { key: role, operator: Equal, value: data, effect: NoSchedule }
+        - { key: role, operator: Equal, value: app, effect: NoSchedule }
+        - { key: role, operator: Equal, value: cache, effect: NoSchedule }
       containers:
         - name: valkey
           image: valkey/valkey:8-alpine
@@ -216,6 +226,16 @@ spec:
         app: valkey-sentinel
     spec:
       terminationGracePeriodSeconds: 15
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels: { app: valkey-sentinel }
+              topologyKey: kubernetes.io/hostname
+      tolerations:
+        - { key: role, operator: Equal, value: data, effect: NoSchedule }
+        - { key: role, operator: Equal, value: app, effect: NoSchedule }
+        - { key: role, operator: Equal, value: cache, effect: NoSchedule }
       containers:
         - name: sentinel
           image: valkey/valkey:8-alpine

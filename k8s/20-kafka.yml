@@ -29,6 +29,10 @@ spec:
       enableServiceLinks: false
       securityContext:
         fsGroup: 1000
+      nodeSelector:
+        role: data
+      tolerations:
+        - { key: role, operator: Equal, value: data, effect: NoSchedule }
       containers:
         - name: kafka
           image: confluentinc/cp-kafka:7.8.0

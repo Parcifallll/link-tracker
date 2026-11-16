@@ -37,6 +37,10 @@ spec:
       labels:
         app: scrapper
     spec:
+      nodeSelector:
+        role: app
+      tolerations:
+        - { key: role, operator: Equal, value: app, effect: NoSchedule }
       containers:
         - name: scrapper
           image: link-tracker/scrapper:0.0.1

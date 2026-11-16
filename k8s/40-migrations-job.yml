@@ -9,6 +9,10 @@ spec:
   template:
     spec:
       restartPolicy: OnFailure
+      nodeSelector:
+        role: app
+      tolerations:
+        - { key: role, operator: Equal, value: app, effect: NoSchedule }
       containers:
         - name: liquibase
           image: link-tracker/migrations:0.0.1
